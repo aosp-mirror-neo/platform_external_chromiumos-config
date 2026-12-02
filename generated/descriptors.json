@@ -31858,6 +31858,10 @@
                 {
                   "name": "STATUS_FIRMWARE_NOT_FOUND",
                   "number": 32
+                },
+                {
+                  "name": "STATUS_PRE_PROVISION_LOW_BATTERY",
+                  "number": 33
                 }
               ]
             }

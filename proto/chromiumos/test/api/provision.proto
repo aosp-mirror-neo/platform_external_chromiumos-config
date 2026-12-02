@@ -157,6 +157,9 @@ message InstallResponse {
     // no image for the DUT's model (e.g., GCS object not found). Distinct from
     // transient download/network failures (STATUS_DOWNLOADING_FIRMWARE_FAILED).
     STATUS_FIRMWARE_NOT_FOUND = 32;
+    // The DUT battery charge is below the minimum threshold required for safe
+    // provisioning.
+    STATUS_PRE_PROVISION_LOW_BATTERY = 33;
   }
   Status status = 1;
 
