@@ -142,6 +142,17 @@ message InstallResponse {
     // The target OS booted to console after image installation, but the device
     // did not become reachable over ADB/SSH.
     STATUS_OS_UNREACHABLE = 28;
+    // Firmware must be flashed over servo, but no usable servo is available
+    // (no servo or BOLS, servod failed to start, or C2D2 without CCD for AP
+    // flashing). Nothing was flashed.
+    STATUS_SERVO_UNAVAILABLE = 29;
+    // Flashing firmware over servo failed (e.g., flash_ec, futility over
+    // servo, or transferring images to the servo host).
+    STATUS_UPDATE_FIRMWARE_FAILED_VIA_SERVO = 30;
+    // Requested firmware version is blocked as known-bad (BadFirmwareRecords).
+    // The request is rejected before anything is flashed, so the DUT is
+    // unchanged.
+    STATUS_KNOWN_BAD_FIRMWARE = 31;
   }
   Status status = 1;
 

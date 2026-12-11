@@ -31838,6 +31838,18 @@
                 {
                   "name": "STATUS_OS_UNREACHABLE",
                   "number": 28
+                },
+                {
+                  "name": "STATUS_SERVO_UNAVAILABLE",
+                  "number": 29
+                },
+                {
+                  "name": "STATUS_UPDATE_FIRMWARE_FAILED_VIA_SERVO",
+                  "number": 30
+                },
+                {
+                  "name": "STATUS_KNOWN_BAD_FIRMWARE",
+                  "number": 31
                 }
               ]
             }
