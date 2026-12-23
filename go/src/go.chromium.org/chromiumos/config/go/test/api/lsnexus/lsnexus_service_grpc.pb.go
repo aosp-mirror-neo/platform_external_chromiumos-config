@@ -27,8 +27,18 @@ type LSNexusServiceClient interface {
 	// StopServod stops the servod daemon.
 	StopServod(ctx context.Context, in *StopServodRequest, opts ...grpc.CallOption) (*StopServodResponse, error)
 	// CallServod runs a servod command.
-	// Allowed methods: doc, get, set, and hwinit.
+	// Allowed methods: doc, get, set, hwinit, echo, get_servod_version, and
+	// reinitialize.
 	CallServod(ctx context.Context, in *CallServodRequest, opts ...grpc.CallOption) (*CallServodResponse, error)
+	// CallServodBatch runs several servod GET/SET commands, in order, in a single
+	// batch (backed by BOLS CallServodBatch / XML-RPC system.multicall). A fault
+	// in one call is reported in its CallServodResponse and does not stop later
+	// calls. Only GET and SET methods are supported; if any request uses another
+	// method, the whole batch is rejected before any call runs. For SET calls,
+	// Success.result is left unset, matching unary CallServod(SET). If the RPC
+	// itself fails (e.g. a timeout), some or all calls may already have run.
+	// In development, do not call in prod yet. See b/600176735.
+	CallServodBatch(ctx context.Context, in *CallServodBatchRequest, opts ...grpc.CallOption) (*CallServodBatchResponse, error)
 	// GetFile gets a file from labstation/container.
 	GetFile(ctx context.Context, in *GetFileRequest, opts ...grpc.CallOption) (LSNexusService_GetFileClient, error)
 	// PutFile puts a file on labstation/container.
@@ -103,6 +113,15 @@ func (c *lSNexusServiceClient) StopServod(ctx context.Context, in *StopServodReq
 func (c *lSNexusServiceClient) CallServod(ctx context.Context, in *CallServodRequest, opts ...grpc.CallOption) (*CallServodResponse, error) {
 	out := new(CallServodResponse)
 	err := c.cc.Invoke(ctx, "/chromiumos.test.api.lsnexus.LSNexusService/CallServod", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *lSNexusServiceClient) CallServodBatch(ctx context.Context, in *CallServodBatchRequest, opts ...grpc.CallOption) (*CallServodBatchResponse, error) {
+	out := new(CallServodBatchResponse)
+	err := c.cc.Invoke(ctx, "/chromiumos.test.api.lsnexus.LSNexusService/CallServodBatch", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -306,8 +325,18 @@ type LSNexusServiceServer interface {
 	// StopServod stops the servod daemon.
 	StopServod(context.Context, *StopServodRequest) (*StopServodResponse, error)
 	// CallServod runs a servod command.
-	// Allowed methods: doc, get, set, and hwinit.
+	// Allowed methods: doc, get, set, hwinit, echo, get_servod_version, and
+	// reinitialize.
 	CallServod(context.Context, *CallServodRequest) (*CallServodResponse, error)
+	// CallServodBatch runs several servod GET/SET commands, in order, in a single
+	// batch (backed by BOLS CallServodBatch / XML-RPC system.multicall). A fault
+	// in one call is reported in its CallServodResponse and does not stop later
+	// calls. Only GET and SET methods are supported; if any request uses another
+	// method, the whole batch is rejected before any call runs. For SET calls,
+	// Success.result is left unset, matching unary CallServod(SET). If the RPC
+	// itself fails (e.g. a timeout), some or all calls may already have run.
+	// In development, do not call in prod yet. See b/600176735.
+	CallServodBatch(context.Context, *CallServodBatchRequest) (*CallServodBatchResponse, error)
 	// GetFile gets a file from labstation/container.
 	GetFile(*GetFileRequest, LSNexusService_GetFileServer) error
 	// PutFile puts a file on labstation/container.
@@ -365,6 +394,9 @@ func (UnimplementedLSNexusServiceServer) StopServod(context.Context, *StopServod
 }
 func (UnimplementedLSNexusServiceServer) CallServod(context.Context, *CallServodRequest) (*CallServodResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CallServod not implemented")
+}
+func (UnimplementedLSNexusServiceServer) CallServodBatch(context.Context, *CallServodBatchRequest) (*CallServodBatchResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CallServodBatch not implemented")
 }
 func (UnimplementedLSNexusServiceServer) GetFile(*GetFileRequest, LSNexusService_GetFileServer) error {
 	return status.Errorf(codes.Unimplemented, "method GetFile not implemented")
@@ -467,6 +499,24 @@ func _LSNexusService_CallServod_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(LSNexusServiceServer).CallServod(ctx, req.(*CallServodRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LSNexusService_CallServodBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CallServodBatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LSNexusServiceServer).CallServodBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/chromiumos.test.api.lsnexus.LSNexusService/CallServodBatch",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LSNexusServiceServer).CallServodBatch(ctx, req.(*CallServodBatchRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -737,6 +787,10 @@ var LSNexusService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CallServod",
 			Handler:    _LSNexusService_CallServod_Handler,
+		},
+		{
+			MethodName: "CallServodBatch",
+			Handler:    _LSNexusService_CallServodBatch_Handler,
 		},
 		{
 			MethodName: "RemoveFile",

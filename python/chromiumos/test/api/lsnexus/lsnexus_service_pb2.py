@@ -20,7 +20,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   syntax='proto3',
   serialized_options=b'B\030LsnexusServiceOuterClassZ5go.chromium.org/chromiumos/config/go/test/api/lsnexus',
   create_key=_descriptor._internal_create_key,
-  serialized_pb=b'\n1chromiumos/test/api/lsnexus/lsnexus_service.proto\x12\x1b\x63hromiumos.test.api.lsnexus\x1a+chromiumos/test/api/bols/bols_service.proto\",\n\x12StartServodRequest\x12\x16\n\x0ereuse_existing\x18\x01 \x01(\x08\"\x15\n\x13StartServodResponse\"\x13\n\x11StopServodRequest\"\x14\n\x12StopServodResponse\"\xa0\x02\n\x11\x43\x61llServodRequest\x12\x45\n\x06method\x18\x01 \x01(\x0e\x32\x35.chromiumos.test.api.lsnexus.CallServodRequest.Method\x12\x33\n\x04\x61rgs\x18\x02 \x03(\x0b\x32%.chromiumos.test.api.bols.ServodValue\x12\x0f\n\x07\x63ontrol\x18\x03 \x01(\t\"~\n\x06Method\x12\x07\n\x03\x44OC\x10\x00\x12\x07\n\x03GET\x10\x01\x12\x07\n\x03SET\x10\x02\x12\n\n\x06HWINIT\x10\x03\x12\x08\n\x04\x45\x43HO\x10\x04\x12\x14\n\x10GET_SERVO_SERIAL\x10\x05\x12\x15\n\x11GET_SERVO_VERSION\x10\x06\x12\x16\n\x12GET_SERVOD_VERSION\x10\x07\"\x9a\x02\n\x12\x43\x61llServodResponse\x12J\n\x07success\x18\x01 \x01(\x0b\x32\x37.chromiumos.test.api.lsnexus.CallServodResponse.SuccessH\x00\x12J\n\x07\x66\x61ilure\x18\x02 \x01(\x0b\x32\x37.chromiumos.test.api.lsnexus.CallServodResponse.FailureH\x00\x1a@\n\x07Success\x12\x35\n\x06result\x18\x01 \x01(\x0b\x32%.chromiumos.test.api.bols.ServodValue\x1a \n\x07\x46\x61ilure\x12\x15\n\rerror_message\x18\x01 \x01(\tB\x08\n\x06result\"\x1c\n\nStringList\x12\x0e\n\x06values\x18\x01 \x03(\t\"\x1a\n\x0b\x45\x63hoRequest\x12\x0b\n\x03msg\x18\x01 \x01(\t\"\x1e\n\x0c\x45\x63hoResponse\x12\x0e\n\x06result\x18\x01 \x01(\t\"\x1b\n\x19\x44ownloadSystemLogsRequest\"\x1c\n\x1a\x44ownloadSystemLogsResponse\"\x1a\n\x18\x44ownloadServoLogsRequest\"\x1b\n\x19\x44ownloadServoLogsResponse\"\"\n\x0eGetFileRequest\x12\x10\n\x08\x66ilename\x18\x01 \x01(\t\"\x1f\n\x0fGetFileResponse\x12\x0c\n\x04\x64\x61ta\x18\x01 \x01(\x0c\"s\n\x0ePutFileRequest\x12G\n\x08req_info\x18\x01 \x01(\x0b\x32\x33.chromiumos.test.api.lsnexus.PutFileRequestInitInfoH\x00\x12\x0e\n\x04\x64\x61ta\x18\x02 \x01(\x0cH\x00\x42\x08\n\x06source\"*\n\x16PutFileRequestInitInfo\x12\x10\n\x08\x66ilename\x18\x01 \x01(\t\"\x11\n\x0fPutFileResponse\"&\n\x11RemoveFileRequest\x12\x11\n\tfile_name\x18\x01 \x01(\t\"\x14\n\x12RemoveFileResponse\"\x1e\n\x0eMakeDirRequest\x12\x0c\n\x04path\x18\x01 \x01(\t\"\x11\n\x0fMakeDirResponse\" \n\x10RemoveDirRequest\x12\x0c\n\x04path\x18\x01 \x01(\t\"\x13\n\x11RemoveDirResponse\"$\n\x12MakeTempDirRequest\x12\x0e\n\x06parent\x18\x01 \x01(\t\"#\n\x13MakeTempDirResponse\x12\x0c\n\x04path\x18\x01 \x01(\t\"\x0e\n\x0c\x44MesgRequest\"J\n\rDMesgResponse\x12\x39\n\x06output\x18\x01 \x01(\x0b\x32).chromiumos.test.api.lsnexus.OutputStream\".\n\x0cOutputStream\x12\x0e\n\x06stdout\x18\x01 \x01(\x0c\x12\x0e\n\x06stderr\x18\x02 \x01(\x0c\"=\n\x12RunFutilityRequest\x12\x0e\n\x06params\x18\x01 \x03(\t\x12\x17\n\x0fskip_servo_port\x18\x02 \x01(\x08\"P\n\x13RunFutilityResponse\x12\x39\n\x06output\x18\x01 \x01(\x0b\x32).chromiumos.test.api.lsnexus.OutputStream\"<\n\x11RunFlashECRequest\x12\x0e\n\x06params\x18\x01 \x03(\t\x12\x17\n\x0fskip_servo_port\x18\x02 \x01(\x08\"O\n\x12RunFlashECResponse\x12\x39\n\x06output\x18\x01 \x01(\x0b\x32).chromiumos.test.api.lsnexus.OutputStream\"#\n\x11RunGSCToolRequest\x12\x0e\n\x06params\x18\x01 \x03(\t\"O\n\x12RunGSCToolResponse\x12\x39\n\x06output\x18\x01 \x01(\x0b\x32).chromiumos.test.api.lsnexus.OutputStream\",\n\x1aRunUARTStressTesterRequest\x12\x0e\n\x06params\x18\x01 \x03(\t\"X\n\x1bRunUARTStressTesterResponse\x12\x39\n\x06output\x18\x01 \x01(\x0b\x32).chromiumos.test.api.lsnexus.OutputStream2\x9c\x0e\n\x0eLSNexusService\x12p\n\x0bStartServod\x12/.chromiumos.test.api.lsnexus.StartServodRequest\x1a\x30.chromiumos.test.api.lsnexus.StartServodResponse\x12m\n\nStopServod\x12..chromiumos.test.api.lsnexus.StopServodRequest\x1a/.chromiumos.test.api.lsnexus.StopServodResponse\x12m\n\nCallServod\x12..chromiumos.test.api.lsnexus.CallServodRequest\x1a/.chromiumos.test.api.lsnexus.CallServodResponse\x12h\n\x07GetFile\x12+.chromiumos.test.api.lsnexus.GetFileRequest\x1a,.chromiumos.test.api.lsnexus.GetFileResponse\"\x00\x30\x01\x12h\n\x07PutFile\x12+.chromiumos.test.api.lsnexus.PutFileRequest\x1a,.chromiumos.test.api.lsnexus.PutFileResponse\"\x00(\x01\x12o\n\nRemoveFile\x12..chromiumos.test.api.lsnexus.RemoveFileRequest\x1a/.chromiumos.test.api.lsnexus.RemoveFileResponse\"\x00\x12\x66\n\x07MakeDir\x12+.chromiumos.test.api.lsnexus.MakeDirRequest\x1a,.chromiumos.test.api.lsnexus.MakeDirResponse\"\x00\x12l\n\tRemoveDir\x12-.chromiumos.test.api.lsnexus.RemoveDirRequest\x1a..chromiumos.test.api.lsnexus.RemoveDirResponse\"\x00\x12r\n\x0bMakeTempDir\x12/.chromiumos.test.api.lsnexus.MakeTempDirRequest\x1a\x30.chromiumos.test.api.lsnexus.MakeTempDirResponse\"\x00\x12\x62\n\x05\x44Mesg\x12).chromiumos.test.api.lsnexus.DMesgRequest\x1a*.chromiumos.test.api.lsnexus.DMesgResponse\"\x00\x30\x01\x12]\n\x04\x45\x63ho\x12(.chromiumos.test.api.lsnexus.EchoRequest\x1a).chromiumos.test.api.lsnexus.EchoResponse\"\x00\x12\x84\x01\n\x11\x44ownloadServoLogs\x12\x35.chromiumos.test.api.lsnexus.DownloadServoLogsRequest\x1a\x36.chromiumos.test.api.lsnexus.DownloadServoLogsResponse\"\x00\x12r\n\x0bRunFutility\x12/.chromiumos.test.api.lsnexus.RunFutilityRequest\x1a\x30.chromiumos.test.api.lsnexus.RunFutilityResponse\"\x00\x12o\n\nRunFlashEC\x12..chromiumos.test.api.lsnexus.RunFlashECRequest\x1a/.chromiumos.test.api.lsnexus.RunFlashECResponse\"\x00\x12o\n\nRunGSCTool\x12..chromiumos.test.api.lsnexus.RunGSCToolRequest\x1a/.chromiumos.test.api.lsnexus.RunGSCToolResponse\"\x00\x12\x8a\x01\n\x13RunUARTStressTester\x12\x37.chromiumos.test.api.lsnexus.RunUARTStressTesterRequest\x1a\x38.chromiumos.test.api.lsnexus.RunUARTStressTesterResponse\"\x00\x42QB\x18LsnexusServiceOuterClassZ5go.chromium.org/chromiumos/config/go/test/api/lsnexusb\x06proto3'
+  serialized_pb=b'\n1chromiumos/test/api/lsnexus/lsnexus_service.proto\x12\x1b\x63hromiumos.test.api.lsnexus\x1a+chromiumos/test/api/bols/bols_service.proto\",\n\x12StartServodRequest\x12\x16\n\x0ereuse_existing\x18\x01 \x01(\x08\"\x15\n\x13StartServodResponse\"\x13\n\x11StopServodRequest\"\x14\n\x12StopServodResponse\"\xb3\x02\n\x11\x43\x61llServodRequest\x12\x45\n\x06method\x18\x01 \x01(\x0e\x32\x35.chromiumos.test.api.lsnexus.CallServodRequest.Method\x12\x33\n\x04\x61rgs\x18\x02 \x03(\x0b\x32%.chromiumos.test.api.bols.ServodValue\x12\x0f\n\x07\x63ontrol\x18\x03 \x01(\t\"\x90\x01\n\x06Method\x12\x07\n\x03\x44OC\x10\x00\x12\x07\n\x03GET\x10\x01\x12\x07\n\x03SET\x10\x02\x12\n\n\x06HWINIT\x10\x03\x12\x08\n\x04\x45\x43HO\x10\x04\x12\x14\n\x10GET_SERVO_SERIAL\x10\x05\x12\x15\n\x11GET_SERVO_VERSION\x10\x06\x12\x16\n\x12GET_SERVOD_VERSION\x10\x07\x12\x10\n\x0cREINITIALIZE\x10\x08\"\x9a\x02\n\x12\x43\x61llServodResponse\x12J\n\x07success\x18\x01 \x01(\x0b\x32\x37.chromiumos.test.api.lsnexus.CallServodResponse.SuccessH\x00\x12J\n\x07\x66\x61ilure\x18\x02 \x01(\x0b\x32\x37.chromiumos.test.api.lsnexus.CallServodResponse.FailureH\x00\x1a@\n\x07Success\x12\x35\n\x06result\x18\x01 \x01(\x0b\x32%.chromiumos.test.api.bols.ServodValue\x1a \n\x07\x46\x61ilure\x12\x15\n\rerror_message\x18\x01 \x01(\tB\x08\n\x06result\"Z\n\x16\x43\x61llServodBatchRequest\x12@\n\x08requests\x18\x01 \x03(\x0b\x32..chromiumos.test.api.lsnexus.CallServodRequest\"]\n\x17\x43\x61llServodBatchResponse\x12\x42\n\tresponses\x18\x01 \x03(\x0b\x32/.chromiumos.test.api.lsnexus.CallServodResponse\"\x1c\n\nStringList\x12\x0e\n\x06values\x18\x01 \x03(\t\"\x1a\n\x0b\x45\x63hoRequest\x12\x0b\n\x03msg\x18\x01 \x01(\t\"\x1e\n\x0c\x45\x63hoResponse\x12\x0e\n\x06result\x18\x01 \x01(\t\"\x1b\n\x19\x44ownloadSystemLogsRequest\"\x1c\n\x1a\x44ownloadSystemLogsResponse\"\x1a\n\x18\x44ownloadServoLogsRequest\"\x1b\n\x19\x44ownloadServoLogsResponse\"\"\n\x0eGetFileRequest\x12\x10\n\x08\x66ilename\x18\x01 \x01(\t\"\x1f\n\x0fGetFileResponse\x12\x0c\n\x04\x64\x61ta\x18\x01 \x01(\x0c\"s\n\x0ePutFileRequest\x12G\n\x08req_info\x18\x01 \x01(\x0b\x32\x33.chromiumos.test.api.lsnexus.PutFileRequestInitInfoH\x00\x12\x0e\n\x04\x64\x61ta\x18\x02 \x01(\x0cH\x00\x42\x08\n\x06source\"*\n\x16PutFileRequestInitInfo\x12\x10\n\x08\x66ilename\x18\x01 \x01(\t\"\x11\n\x0fPutFileResponse\"&\n\x11RemoveFileRequest\x12\x11\n\tfile_name\x18\x01 \x01(\t\"\x14\n\x12RemoveFileResponse\"\x1e\n\x0eMakeDirRequest\x12\x0c\n\x04path\x18\x01 \x01(\t\"\x11\n\x0fMakeDirResponse\" \n\x10RemoveDirRequest\x12\x0c\n\x04path\x18\x01 \x01(\t\"\x13\n\x11RemoveDirResponse\"$\n\x12MakeTempDirRequest\x12\x0e\n\x06parent\x18\x01 \x01(\t\"#\n\x13MakeTempDirResponse\x12\x0c\n\x04path\x18\x01 \x01(\t\"\x0e\n\x0c\x44MesgRequest\"J\n\rDMesgResponse\x12\x39\n\x06output\x18\x01 \x01(\x0b\x32).chromiumos.test.api.lsnexus.OutputStream\".\n\x0cOutputStream\x12\x0e\n\x06stdout\x18\x01 \x01(\x0c\x12\x0e\n\x06stderr\x18\x02 \x01(\x0c\"=\n\x12RunFutilityRequest\x12\x0e\n\x06params\x18\x01 \x03(\t\x12\x17\n\x0fskip_servo_port\x18\x02 \x01(\x08\"P\n\x13RunFutilityResponse\x12\x39\n\x06output\x18\x01 \x01(\x0b\x32).chromiumos.test.api.lsnexus.OutputStream\"<\n\x11RunFlashECRequest\x12\x0e\n\x06params\x18\x01 \x03(\t\x12\x17\n\x0fskip_servo_port\x18\x02 \x01(\x08\"O\n\x12RunFlashECResponse\x12\x39\n\x06output\x18\x01 \x01(\x0b\x32).chromiumos.test.api.lsnexus.OutputStream\"#\n\x11RunGSCToolRequest\x12\x0e\n\x06params\x18\x01 \x03(\t\"O\n\x12RunGSCToolResponse\x12\x39\n\x06output\x18\x01 \x01(\x0b\x32).chromiumos.test.api.lsnexus.OutputStream\",\n\x1aRunUARTStressTesterRequest\x12\x0e\n\x06params\x18\x01 \x03(\t\"X\n\x1bRunUARTStressTesterResponse\x12\x39\n\x06output\x18\x01 \x01(\x0b\x32).chromiumos.test.api.lsnexus.OutputStream2\x9a\x0f\n\x0eLSNexusService\x12p\n\x0bStartServod\x12/.chromiumos.test.api.lsnexus.StartServodRequest\x1a\x30.chromiumos.test.api.lsnexus.StartServodResponse\x12m\n\nStopServod\x12..chromiumos.test.api.lsnexus.StopServodRequest\x1a/.chromiumos.test.api.lsnexus.StopServodResponse\x12m\n\nCallServod\x12..chromiumos.test.api.lsnexus.CallServodRequest\x1a/.chromiumos.test.api.lsnexus.CallServodResponse\x12|\n\x0f\x43\x61llServodBatch\x12\x33.chromiumos.test.api.lsnexus.CallServodBatchRequest\x1a\x34.chromiumos.test.api.lsnexus.CallServodBatchResponse\x12h\n\x07GetFile\x12+.chromiumos.test.api.lsnexus.GetFileRequest\x1a,.chromiumos.test.api.lsnexus.GetFileResponse\"\x00\x30\x01\x12h\n\x07PutFile\x12+.chromiumos.test.api.lsnexus.PutFileRequest\x1a,.chromiumos.test.api.lsnexus.PutFileResponse\"\x00(\x01\x12o\n\nRemoveFile\x12..chromiumos.test.api.lsnexus.RemoveFileRequest\x1a/.chromiumos.test.api.lsnexus.RemoveFileResponse\"\x00\x12\x66\n\x07MakeDir\x12+.chromiumos.test.api.lsnexus.MakeDirRequest\x1a,.chromiumos.test.api.lsnexus.MakeDirResponse\"\x00\x12l\n\tRemoveDir\x12-.chromiumos.test.api.lsnexus.RemoveDirRequest\x1a..chromiumos.test.api.lsnexus.RemoveDirResponse\"\x00\x12r\n\x0bMakeTempDir\x12/.chromiumos.test.api.lsnexus.MakeTempDirRequest\x1a\x30.chromiumos.test.api.lsnexus.MakeTempDirResponse\"\x00\x12\x62\n\x05\x44Mesg\x12).chromiumos.test.api.lsnexus.DMesgRequest\x1a*.chromiumos.test.api.lsnexus.DMesgResponse\"\x00\x30\x01\x12]\n\x04\x45\x63ho\x12(.chromiumos.test.api.lsnexus.EchoRequest\x1a).chromiumos.test.api.lsnexus.EchoResponse\"\x00\x12\x84\x01\n\x11\x44ownloadServoLogs\x12\x35.chromiumos.test.api.lsnexus.DownloadServoLogsRequest\x1a\x36.chromiumos.test.api.lsnexus.DownloadServoLogsResponse\"\x00\x12r\n\x0bRunFutility\x12/.chromiumos.test.api.lsnexus.RunFutilityRequest\x1a\x30.chromiumos.test.api.lsnexus.RunFutilityResponse\"\x00\x12o\n\nRunFlashEC\x12..chromiumos.test.api.lsnexus.RunFlashECRequest\x1a/.chromiumos.test.api.lsnexus.RunFlashECResponse\"\x00\x12o\n\nRunGSCTool\x12..chromiumos.test.api.lsnexus.RunGSCToolRequest\x1a/.chromiumos.test.api.lsnexus.RunGSCToolResponse\"\x00\x12\x8a\x01\n\x13RunUARTStressTester\x12\x37.chromiumos.test.api.lsnexus.RunUARTStressTesterRequest\x1a\x38.chromiumos.test.api.lsnexus.RunUARTStressTesterResponse\"\x00\x42QB\x18LsnexusServiceOuterClassZ5go.chromium.org/chromiumos/config/go/test/api/lsnexusb\x06proto3'
   ,
   dependencies=[chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.DESCRIPTOR,])
 
@@ -73,11 +73,16 @@ _CALLSERVODREQUEST_METHOD = _descriptor.EnumDescriptor(
       serialized_options=None,
       type=None,
       create_key=_descriptor._internal_create_key),
+    _descriptor.EnumValueDescriptor(
+      name='REINITIALIZE', index=8, number=8,
+      serialized_options=None,
+      type=None,
+      create_key=_descriptor._internal_create_key),
   ],
   containing_type=None,
   serialized_options=None,
-  serialized_start=402,
-  serialized_end=528,
+  serialized_start=403,
+  serialized_end=547,
 )
 _sym_db.RegisterEnumDescriptor(_CALLSERVODREQUEST_METHOD)
 
@@ -232,7 +237,7 @@ _CALLSERVODREQUEST = _descriptor.Descriptor(
   oneofs=[
   ],
   serialized_start=240,
-  serialized_end=528,
+  serialized_end=547,
 )
 
 
@@ -263,8 +268,8 @@ _CALLSERVODRESPONSE_SUCCESS = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=705,
-  serialized_end=769,
+  serialized_start=724,
+  serialized_end=788,
 )
 
 _CALLSERVODRESPONSE_FAILURE = _descriptor.Descriptor(
@@ -294,8 +299,8 @@ _CALLSERVODRESPONSE_FAILURE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=771,
-  serialized_end=803,
+  serialized_start=790,
+  serialized_end=822,
 )
 
 _CALLSERVODRESPONSE = _descriptor.Descriptor(
@@ -337,8 +342,72 @@ _CALLSERVODRESPONSE = _descriptor.Descriptor(
       create_key=_descriptor._internal_create_key,
     fields=[]),
   ],
-  serialized_start=531,
-  serialized_end=813,
+  serialized_start=550,
+  serialized_end=832,
+)
+
+
+_CALLSERVODBATCHREQUEST = _descriptor.Descriptor(
+  name='CallServodBatchRequest',
+  full_name='chromiumos.test.api.lsnexus.CallServodBatchRequest',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  create_key=_descriptor._internal_create_key,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='requests', full_name='chromiumos.test.api.lsnexus.CallServodBatchRequest.requests', index=0,
+      number=1, type=11, cpp_type=10, label=3,
+      has_default_value=False, default_value=[],
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=834,
+  serialized_end=924,
+)
+
+
+_CALLSERVODBATCHRESPONSE = _descriptor.Descriptor(
+  name='CallServodBatchResponse',
+  full_name='chromiumos.test.api.lsnexus.CallServodBatchResponse',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  create_key=_descriptor._internal_create_key,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='responses', full_name='chromiumos.test.api.lsnexus.CallServodBatchResponse.responses', index=0,
+      number=1, type=11, cpp_type=10, label=3,
+      has_default_value=False, default_value=[],
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=926,
+  serialized_end=1019,
 )
 
 
@@ -369,8 +438,8 @@ _STRINGLIST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=815,
-  serialized_end=843,
+  serialized_start=1021,
+  serialized_end=1049,
 )
 
 
@@ -401,8 +470,8 @@ _ECHOREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=845,
-  serialized_end=871,
+  serialized_start=1051,
+  serialized_end=1077,
 )
 
 
@@ -433,8 +502,8 @@ _ECHORESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=873,
-  serialized_end=903,
+  serialized_start=1079,
+  serialized_end=1109,
 )
 
 
@@ -458,8 +527,8 @@ _DOWNLOADSYSTEMLOGSREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=905,
-  serialized_end=932,
+  serialized_start=1111,
+  serialized_end=1138,
 )
 
 
@@ -483,8 +552,8 @@ _DOWNLOADSYSTEMLOGSRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=934,
-  serialized_end=962,
+  serialized_start=1140,
+  serialized_end=1168,
 )
 
 
@@ -508,8 +577,8 @@ _DOWNLOADSERVOLOGSREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=964,
-  serialized_end=990,
+  serialized_start=1170,
+  serialized_end=1196,
 )
 
 
@@ -533,8 +602,8 @@ _DOWNLOADSERVOLOGSRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=992,
-  serialized_end=1019,
+  serialized_start=1198,
+  serialized_end=1225,
 )
 
 
@@ -565,8 +634,8 @@ _GETFILEREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1021,
-  serialized_end=1055,
+  serialized_start=1227,
+  serialized_end=1261,
 )
 
 
@@ -597,8 +666,8 @@ _GETFILERESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1057,
-  serialized_end=1088,
+  serialized_start=1263,
+  serialized_end=1294,
 )
 
 
@@ -641,8 +710,8 @@ _PUTFILEREQUEST = _descriptor.Descriptor(
       create_key=_descriptor._internal_create_key,
     fields=[]),
   ],
-  serialized_start=1090,
-  serialized_end=1205,
+  serialized_start=1296,
+  serialized_end=1411,
 )
 
 
@@ -673,8 +742,8 @@ _PUTFILEREQUESTINITINFO = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1207,
-  serialized_end=1249,
+  serialized_start=1413,
+  serialized_end=1455,
 )
 
 
@@ -698,8 +767,8 @@ _PUTFILERESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1251,
-  serialized_end=1268,
+  serialized_start=1457,
+  serialized_end=1474,
 )
 
 
@@ -730,8 +799,8 @@ _REMOVEFILEREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1270,
-  serialized_end=1308,
+  serialized_start=1476,
+  serialized_end=1514,
 )
 
 
@@ -755,8 +824,8 @@ _REMOVEFILERESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1310,
-  serialized_end=1330,
+  serialized_start=1516,
+  serialized_end=1536,
 )
 
 
@@ -787,8 +856,8 @@ _MAKEDIRREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1332,
-  serialized_end=1362,
+  serialized_start=1538,
+  serialized_end=1568,
 )
 
 
@@ -812,8 +881,8 @@ _MAKEDIRRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1364,
-  serialized_end=1381,
+  serialized_start=1570,
+  serialized_end=1587,
 )
 
 
@@ -844,8 +913,8 @@ _REMOVEDIRREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1383,
-  serialized_end=1415,
+  serialized_start=1589,
+  serialized_end=1621,
 )
 
 
@@ -869,8 +938,8 @@ _REMOVEDIRRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1417,
-  serialized_end=1436,
+  serialized_start=1623,
+  serialized_end=1642,
 )
 
 
@@ -901,8 +970,8 @@ _MAKETEMPDIRREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1438,
-  serialized_end=1474,
+  serialized_start=1644,
+  serialized_end=1680,
 )
 
 
@@ -933,8 +1002,8 @@ _MAKETEMPDIRRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1476,
-  serialized_end=1511,
+  serialized_start=1682,
+  serialized_end=1717,
 )
 
 
@@ -958,8 +1027,8 @@ _DMESGREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1513,
-  serialized_end=1527,
+  serialized_start=1719,
+  serialized_end=1733,
 )
 
 
@@ -990,8 +1059,8 @@ _DMESGRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1529,
-  serialized_end=1603,
+  serialized_start=1735,
+  serialized_end=1809,
 )
 
 
@@ -1029,8 +1098,8 @@ _OUTPUTSTREAM = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1605,
-  serialized_end=1651,
+  serialized_start=1811,
+  serialized_end=1857,
 )
 
 
@@ -1068,8 +1137,8 @@ _RUNFUTILITYREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1653,
-  serialized_end=1714,
+  serialized_start=1859,
+  serialized_end=1920,
 )
 
 
@@ -1100,8 +1169,8 @@ _RUNFUTILITYRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1716,
-  serialized_end=1796,
+  serialized_start=1922,
+  serialized_end=2002,
 )
 
 
@@ -1139,8 +1208,8 @@ _RUNFLASHECREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1798,
-  serialized_end=1858,
+  serialized_start=2004,
+  serialized_end=2064,
 )
 
 
@@ -1171,8 +1240,8 @@ _RUNFLASHECRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1860,
-  serialized_end=1939,
+  serialized_start=2066,
+  serialized_end=2145,
 )
 
 
@@ -1203,8 +1272,8 @@ _RUNGSCTOOLREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1941,
-  serialized_end=1976,
+  serialized_start=2147,
+  serialized_end=2182,
 )
 
 
@@ -1235,8 +1304,8 @@ _RUNGSCTOOLRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1978,
-  serialized_end=2057,
+  serialized_start=2184,
+  serialized_end=2263,
 )
 
 
@@ -1267,8 +1336,8 @@ _RUNUARTSTRESSTESTERREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=2059,
-  serialized_end=2103,
+  serialized_start=2265,
+  serialized_end=2309,
 )
 
 
@@ -1299,8 +1368,8 @@ _RUNUARTSTRESSTESTERRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=2105,
-  serialized_end=2193,
+  serialized_start=2311,
+  serialized_end=2399,
 )
 
 _CALLSERVODREQUEST.fields_by_name['method'].enum_type = _CALLSERVODREQUEST_METHOD
@@ -1317,6 +1386,8 @@ _CALLSERVODRESPONSE.fields_by_name['success'].containing_oneof = _CALLSERVODRESP
 _CALLSERVODRESPONSE.oneofs_by_name['result'].fields.append(
   _CALLSERVODRESPONSE.fields_by_name['failure'])
 _CALLSERVODRESPONSE.fields_by_name['failure'].containing_oneof = _CALLSERVODRESPONSE.oneofs_by_name['result']
+_CALLSERVODBATCHREQUEST.fields_by_name['requests'].message_type = _CALLSERVODREQUEST
+_CALLSERVODBATCHRESPONSE.fields_by_name['responses'].message_type = _CALLSERVODRESPONSE
 _PUTFILEREQUEST.fields_by_name['req_info'].message_type = _PUTFILEREQUESTINITINFO
 _PUTFILEREQUEST.oneofs_by_name['source'].fields.append(
   _PUTFILEREQUEST.fields_by_name['req_info'])
@@ -1335,6 +1406,8 @@ DESCRIPTOR.message_types_by_name['StopServodRequest'] = _STOPSERVODREQUEST
 DESCRIPTOR.message_types_by_name['StopServodResponse'] = _STOPSERVODRESPONSE
 DESCRIPTOR.message_types_by_name['CallServodRequest'] = _CALLSERVODREQUEST
 DESCRIPTOR.message_types_by_name['CallServodResponse'] = _CALLSERVODRESPONSE
+DESCRIPTOR.message_types_by_name['CallServodBatchRequest'] = _CALLSERVODBATCHREQUEST
+DESCRIPTOR.message_types_by_name['CallServodBatchResponse'] = _CALLSERVODBATCHRESPONSE
 DESCRIPTOR.message_types_by_name['StringList'] = _STRINGLIST
 DESCRIPTOR.message_types_by_name['EchoRequest'] = _ECHOREQUEST
 DESCRIPTOR.message_types_by_name['EchoResponse'] = _ECHORESPONSE
@@ -1425,6 +1498,20 @@ CallServodResponse = _reflection.GeneratedProtocolMessageType('CallServodRespons
 _sym_db.RegisterMessage(CallServodResponse)
 _sym_db.RegisterMessage(CallServodResponse.Success)
 _sym_db.RegisterMessage(CallServodResponse.Failure)
+
+CallServodBatchRequest = _reflection.GeneratedProtocolMessageType('CallServodBatchRequest', (_message.Message,), {
+  'DESCRIPTOR' : _CALLSERVODBATCHREQUEST,
+  '__module__' : 'chromiumos.test.api.lsnexus.lsnexus_service_pb2'
+  # @@protoc_insertion_point(class_scope:chromiumos.test.api.lsnexus.CallServodBatchRequest)
+  })
+_sym_db.RegisterMessage(CallServodBatchRequest)
+
+CallServodBatchResponse = _reflection.GeneratedProtocolMessageType('CallServodBatchResponse', (_message.Message,), {
+  'DESCRIPTOR' : _CALLSERVODBATCHRESPONSE,
+  '__module__' : 'chromiumos.test.api.lsnexus.lsnexus_service_pb2'
+  # @@protoc_insertion_point(class_scope:chromiumos.test.api.lsnexus.CallServodBatchResponse)
+  })
+_sym_db.RegisterMessage(CallServodBatchResponse)
 
 StringList = _reflection.GeneratedProtocolMessageType('StringList', (_message.Message,), {
   'DESCRIPTOR' : _STRINGLIST,
@@ -1653,8 +1740,8 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   index=0,
   serialized_options=None,
   create_key=_descriptor._internal_create_key,
-  serialized_start=2196,
-  serialized_end=4016,
+  serialized_start=2402,
+  serialized_end=4348,
   methods=[
   _descriptor.MethodDescriptor(
     name='StartServod',
@@ -1687,9 +1774,19 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
     create_key=_descriptor._internal_create_key,
   ),
   _descriptor.MethodDescriptor(
+    name='CallServodBatch',
+    full_name='chromiumos.test.api.lsnexus.LSNexusService.CallServodBatch',
+    index=3,
+    containing_service=None,
+    input_type=_CALLSERVODBATCHREQUEST,
+    output_type=_CALLSERVODBATCHRESPONSE,
+    serialized_options=None,
+    create_key=_descriptor._internal_create_key,
+  ),
+  _descriptor.MethodDescriptor(
     name='GetFile',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.GetFile',
-    index=3,
+    index=4,
     containing_service=None,
     input_type=_GETFILEREQUEST,
     output_type=_GETFILERESPONSE,
@@ -1699,7 +1796,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='PutFile',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.PutFile',
-    index=4,
+    index=5,
     containing_service=None,
     input_type=_PUTFILEREQUEST,
     output_type=_PUTFILERESPONSE,
@@ -1709,7 +1806,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='RemoveFile',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.RemoveFile',
-    index=5,
+    index=6,
     containing_service=None,
     input_type=_REMOVEFILEREQUEST,
     output_type=_REMOVEFILERESPONSE,
@@ -1719,7 +1816,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='MakeDir',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.MakeDir',
-    index=6,
+    index=7,
     containing_service=None,
     input_type=_MAKEDIRREQUEST,
     output_type=_MAKEDIRRESPONSE,
@@ -1729,7 +1826,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='RemoveDir',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.RemoveDir',
-    index=7,
+    index=8,
     containing_service=None,
     input_type=_REMOVEDIRREQUEST,
     output_type=_REMOVEDIRRESPONSE,
@@ -1739,7 +1836,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='MakeTempDir',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.MakeTempDir',
-    index=8,
+    index=9,
     containing_service=None,
     input_type=_MAKETEMPDIRREQUEST,
     output_type=_MAKETEMPDIRRESPONSE,
@@ -1749,7 +1846,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='DMesg',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.DMesg',
-    index=9,
+    index=10,
     containing_service=None,
     input_type=_DMESGREQUEST,
     output_type=_DMESGRESPONSE,
@@ -1759,7 +1856,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='Echo',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.Echo',
-    index=10,
+    index=11,
     containing_service=None,
     input_type=_ECHOREQUEST,
     output_type=_ECHORESPONSE,
@@ -1769,7 +1866,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='DownloadServoLogs',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.DownloadServoLogs',
-    index=11,
+    index=12,
     containing_service=None,
     input_type=_DOWNLOADSERVOLOGSREQUEST,
     output_type=_DOWNLOADSERVOLOGSRESPONSE,
@@ -1779,7 +1876,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='RunFutility',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.RunFutility',
-    index=12,
+    index=13,
     containing_service=None,
     input_type=_RUNFUTILITYREQUEST,
     output_type=_RUNFUTILITYRESPONSE,
@@ -1789,7 +1886,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='RunFlashEC',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.RunFlashEC',
-    index=13,
+    index=14,
     containing_service=None,
     input_type=_RUNFLASHECREQUEST,
     output_type=_RUNFLASHECRESPONSE,
@@ -1799,7 +1896,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='RunGSCTool',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.RunGSCTool',
-    index=14,
+    index=15,
     containing_service=None,
     input_type=_RUNGSCTOOLREQUEST,
     output_type=_RUNGSCTOOLRESPONSE,
@@ -1809,7 +1906,7 @@ _LSNEXUSSERVICE = _descriptor.ServiceDescriptor(
   _descriptor.MethodDescriptor(
     name='RunUARTStressTester',
     full_name='chromiumos.test.api.lsnexus.LSNexusService.RunUARTStressTester',
-    index=15,
+    index=16,
     containing_service=None,
     input_type=_RUNUARTSTRESSTESTERREQUEST,
     output_type=_RUNUARTSTRESSTESTERRESPONSE,

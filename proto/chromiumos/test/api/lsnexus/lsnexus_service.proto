@@ -21,8 +21,19 @@ service LSNexusService {
   rpc StopServod(StopServodRequest) returns (StopServodResponse);
 
   // CallServod runs a servod command.
-  // Allowed methods: doc, get, set, and hwinit.
+  // Allowed methods: doc, get, set, hwinit, echo, get_servod_version, and
+  // reinitialize.
   rpc CallServod(CallServodRequest) returns (CallServodResponse);
+
+  // CallServodBatch runs several servod GET/SET commands, in order, in a single
+  // batch (backed by BOLS CallServodBatch / XML-RPC system.multicall). A fault
+  // in one call is reported in its CallServodResponse and does not stop later
+  // calls. Only GET and SET methods are supported; if any request uses another
+  // method, the whole batch is rejected before any call runs. For SET calls,
+  // Success.result is left unset, matching unary CallServod(SET). If the RPC
+  // itself fails (e.g. a timeout), some or all calls may already have run.
+  // In development, do not call in prod yet. See b/600176735.
+  rpc CallServodBatch(CallServodBatchRequest) returns (CallServodBatchResponse);
 
   // GetFile gets a file from labstation/container.
   rpc GetFile(GetFileRequest) returns (stream GetFileResponse) {}
@@ -115,18 +126,23 @@ message CallServodRequest {
     GET_SERVO_VERSION = 6;
     // Gets servod version.
     GET_SERVOD_VERSION = 7;
+    // Reinitializes servod USB endpoints.
+    // In development, do not call in prod yet. See b/600176735.
+    REINITIALIZE = 8;
   }
   // The method to run.
   Method method = 1;
 
   // The arguments to pass to the servod call.
-  // For the doc and get methods, it will be control name as single
-  // array value (e.g. ["lid_open"]).
-  // For the set method, it will be control name and the value as
-  // separate array values (e.g. ["lid_open", "yes"]).
+  // For SET, a single element holding the value to set (e.g. ["yes"]), with the
+  // control name in `control`.
+  // For ECHO, a single element holding the string to echo.
+  // For GET, empty (the control name goes in `control`).
+  // For DOC, empty (the control name goes in `control`; a single element in
+  // `args` is accepted as a fallback when `control` is empty).
   repeated chromiumos.test.api.bols.ServodValue args = 2;
 
-  // Control is used for for certain method such as GET and SET.
+  // Control name for methods that operate on a control (DOC, GET, SET).
   string control = 3;
 }
 
@@ -145,6 +161,18 @@ message CallServodResponse {
     Success success = 1;
     Failure failure = 2;
   }
+}
+
+message CallServodBatchRequest {
+  // Ordered list of servod requests to execute in one batch.
+  repeated CallServodRequest requests = 1;
+}
+
+message CallServodBatchResponse {
+  // Per-request responses corresponding 1:1 with
+  // CallServodBatchRequest.requests. For SET requests, Success.result is left
+  // unset, matching unary CallServod(SET).
+  repeated CallServodResponse responses = 1;
 }
 
 message StringList {

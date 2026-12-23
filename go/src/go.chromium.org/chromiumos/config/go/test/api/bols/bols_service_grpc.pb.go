@@ -75,6 +75,15 @@ type BolsServiceClient interface {
 	GetServodStatus(ctx context.Context, in *GetServodStatusRequest, opts ...grpc.CallOption) (*GetServodStatusResponse, error)
 	// HWInitServod calls hwinit of servod.
 	HWInitServod(ctx context.Context, in *HWInitServodRequest, opts ...grpc.CallOption) (*HWInitServodResponse, error)
+	// ReinitializeServod calls reinitialize of servod.
+	// In development, do not call in prod yet. See b/600176735.
+	ReinitializeServod(ctx context.Context, in *ReinitializeServodRequest, opts ...grpc.CallOption) (*ReinitializeServodResponse, error)
+	// CallServodBatch runs several servod GET/SET calls, in order, in a single
+	// system.multicall request. A fault in one call is reported in its Result and
+	// does not stop the later calls. If the RPC itself fails (e.g. a timeout),
+	// some or all of the calls may already have run, so a blind retry is unsafe.
+	// In development, do not call in prod yet. See b/600176735.
+	CallServodBatch(ctx context.Context, in *CallServodBatchRequest, opts ...grpc.CallOption) (*CallServodBatchResponse, error)
 	// DocServod read a servod control documentation.
 	DocServod(ctx context.Context, in *DocServodRequest, opts ...grpc.CallOption) (*DocServodResponse, error)
 	// GetServod gets a servod control value.
@@ -454,6 +463,24 @@ func (c *bolsServiceClient) HWInitServod(ctx context.Context, in *HWInitServodRe
 	return out, nil
 }
 
+func (c *bolsServiceClient) ReinitializeServod(ctx context.Context, in *ReinitializeServodRequest, opts ...grpc.CallOption) (*ReinitializeServodResponse, error) {
+	out := new(ReinitializeServodResponse)
+	err := c.cc.Invoke(ctx, "/chromiumos.test.api.bols.BolsService/ReinitializeServod", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *bolsServiceClient) CallServodBatch(ctx context.Context, in *CallServodBatchRequest, opts ...grpc.CallOption) (*CallServodBatchResponse, error) {
+	out := new(CallServodBatchResponse)
+	err := c.cc.Invoke(ctx, "/chromiumos.test.api.bols.BolsService/CallServodBatch", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *bolsServiceClient) DocServod(ctx context.Context, in *DocServodRequest, opts ...grpc.CallOption) (*DocServodResponse, error) {
 	out := new(DocServodResponse)
 	err := c.cc.Invoke(ctx, "/chromiumos.test.api.bols.BolsService/DocServod", in, out, opts...)
@@ -719,6 +746,15 @@ type BolsServiceServer interface {
 	GetServodStatus(context.Context, *GetServodStatusRequest) (*GetServodStatusResponse, error)
 	// HWInitServod calls hwinit of servod.
 	HWInitServod(context.Context, *HWInitServodRequest) (*HWInitServodResponse, error)
+	// ReinitializeServod calls reinitialize of servod.
+	// In development, do not call in prod yet. See b/600176735.
+	ReinitializeServod(context.Context, *ReinitializeServodRequest) (*ReinitializeServodResponse, error)
+	// CallServodBatch runs several servod GET/SET calls, in order, in a single
+	// system.multicall request. A fault in one call is reported in its Result and
+	// does not stop the later calls. If the RPC itself fails (e.g. a timeout),
+	// some or all of the calls may already have run, so a blind retry is unsafe.
+	// In development, do not call in prod yet. See b/600176735.
+	CallServodBatch(context.Context, *CallServodBatchRequest) (*CallServodBatchResponse, error)
 	// DocServod read a servod control documentation.
 	DocServod(context.Context, *DocServodRequest) (*DocServodResponse, error)
 	// GetServod gets a servod control value.
@@ -854,6 +890,12 @@ func (UnimplementedBolsServiceServer) GetServodStatus(context.Context, *GetServo
 }
 func (UnimplementedBolsServiceServer) HWInitServod(context.Context, *HWInitServodRequest) (*HWInitServodResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method HWInitServod not implemented")
+}
+func (UnimplementedBolsServiceServer) ReinitializeServod(context.Context, *ReinitializeServodRequest) (*ReinitializeServodResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReinitializeServod not implemented")
+}
+func (UnimplementedBolsServiceServer) CallServodBatch(context.Context, *CallServodBatchRequest) (*CallServodBatchResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CallServodBatch not implemented")
 }
 func (UnimplementedBolsServiceServer) DocServod(context.Context, *DocServodRequest) (*DocServodResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DocServod not implemented")
@@ -1306,6 +1348,42 @@ func _BolsService_HWInitServod_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BolsService_ReinitializeServod_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReinitializeServodRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BolsServiceServer).ReinitializeServod(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/chromiumos.test.api.bols.BolsService/ReinitializeServod",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BolsServiceServer).ReinitializeServod(ctx, req.(*ReinitializeServodRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BolsService_CallServodBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CallServodBatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BolsServiceServer).CallServodBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/chromiumos.test.api.bols.BolsService/CallServodBatch",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BolsServiceServer).CallServodBatch(ctx, req.(*CallServodBatchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BolsService_DocServod_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DocServodRequest)
 	if err := dec(in); err != nil {
@@ -1702,6 +1780,14 @@ var BolsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "HWInitServod",
 			Handler:    _BolsService_HWInitServod_Handler,
+		},
+		{
+			MethodName: "ReinitializeServod",
+			Handler:    _BolsService_ReinitializeServod_Handler,
+		},
+		{
+			MethodName: "CallServodBatch",
+			Handler:    _BolsService_CallServodBatch_Handler,
 		},
 		{
 			MethodName: "DocServod",

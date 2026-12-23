@@ -25772,6 +25772,137 @@
               "number": 1,
               "type": "TYPE_MESSAGE",
               "typeName": ".chromiumos.test.api.bols.StationIdentifier"
+            }
+          ],
+          "name": "ReinitializeServodRequest"
+        },
+        {
+          "name": "ReinitializeServodResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "message",
+              "label": "LABEL_OPTIONAL",
+              "name": "message",
+              "number": 1,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "ServodError"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "stationId",
+              "label": "LABEL_OPTIONAL",
+              "name": "station_id",
+              "number": 1,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".chromiumos.test.api.bols.StationIdentifier"
+            },
+            {
+              "jsonName": "calls",
+              "label": "LABEL_REPEATED",
+              "name": "calls",
+              "number": 2,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".chromiumos.test.api.bols.CallServodBatchRequest.Call"
+            }
+          ],
+          "name": "CallServodBatchRequest",
+          "nestedType": [
+            {
+              "field": [
+                {
+                  "jsonName": "get",
+                  "label": "LABEL_OPTIONAL",
+                  "name": "get",
+                  "number": 1,
+                  "oneofIndex": 0,
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".chromiumos.test.api.bols.GetServodRequest"
+                },
+                {
+                  "jsonName": "set",
+                  "label": "LABEL_OPTIONAL",
+                  "name": "set",
+                  "number": 2,
+                  "oneofIndex": 0,
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".chromiumos.test.api.bols.SetServodRequest"
+                }
+              ],
+              "name": "Call",
+              "oneofDecl": [
+                {
+                  "name": "call"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "field": [
+            {
+              "jsonName": "results",
+              "label": "LABEL_REPEATED",
+              "name": "results",
+              "number": 1,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".chromiumos.test.api.bols.CallServodBatchResponse.Result"
+            }
+          ],
+          "name": "CallServodBatchResponse",
+          "nestedType": [
+            {
+              "field": [
+                {
+                  "jsonName": "get",
+                  "label": "LABEL_OPTIONAL",
+                  "name": "get",
+                  "number": 1,
+                  "oneofIndex": 0,
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".chromiumos.test.api.bols.GetServodResponse"
+                },
+                {
+                  "jsonName": "set",
+                  "label": "LABEL_OPTIONAL",
+                  "name": "set",
+                  "number": 2,
+                  "oneofIndex": 0,
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".chromiumos.test.api.bols.SetServodResponse"
+                },
+                {
+                  "jsonName": "error",
+                  "label": "LABEL_OPTIONAL",
+                  "name": "error",
+                  "number": 3,
+                  "oneofIndex": 0,
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".chromiumos.test.api.bols.ServodError"
+                }
+              ],
+              "name": "Result",
+              "oneofDecl": [
+                {
+                  "name": "result"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "field": [
+            {
+              "jsonName": "stationId",
+              "label": "LABEL_OPTIONAL",
+              "name": "station_id",
+              "number": 1,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".chromiumos.test.api.bols.StationIdentifier"
             },
             {
               "jsonName": "control",
@@ -26662,6 +26793,16 @@
               "inputType": ".chromiumos.test.api.bols.HWInitServodRequest",
               "name": "HWInitServod",
               "outputType": ".chromiumos.test.api.bols.HWInitServodResponse"
+            },
+            {
+              "inputType": ".chromiumos.test.api.bols.ReinitializeServodRequest",
+              "name": "ReinitializeServod",
+              "outputType": ".chromiumos.test.api.bols.ReinitializeServodResponse"
+            },
+            {
+              "inputType": ".chromiumos.test.api.bols.CallServodBatchRequest",
+              "name": "CallServodBatch",
+              "outputType": ".chromiumos.test.api.bols.CallServodBatchResponse"
             },
             {
               "inputType": ".chromiumos.test.api.bols.DocServodRequest",
@@ -38870,6 +39011,10 @@
                 {
                   "name": "GET_SERVOD_VERSION",
                   "number": 7
+                },
+                {
+                  "name": "REINITIALIZE",
+                  "number": 8
                 }
               ]
             }
@@ -38955,6 +39100,32 @@
               "name": "result"
             }
           ]
+        },
+        {
+          "field": [
+            {
+              "jsonName": "requests",
+              "label": "LABEL_REPEATED",
+              "name": "requests",
+              "number": 1,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".chromiumos.test.api.lsnexus.CallServodRequest"
+            }
+          ],
+          "name": "CallServodBatchRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "responses",
+              "label": "LABEL_REPEATED",
+              "name": "responses",
+              "number": 1,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".chromiumos.test.api.lsnexus.CallServodResponse"
+            }
+          ],
+          "name": "CallServodBatchResponse"
         },
         {
           "field": [
@@ -39312,6 +39483,11 @@
               "inputType": ".chromiumos.test.api.lsnexus.CallServodRequest",
               "name": "CallServod",
               "outputType": ".chromiumos.test.api.lsnexus.CallServodResponse"
+            },
+            {
+              "inputType": ".chromiumos.test.api.lsnexus.CallServodBatchRequest",
+              "name": "CallServodBatch",
+              "outputType": ".chromiumos.test.api.lsnexus.CallServodBatchResponse"
             },
             {
               "inputType": ".chromiumos.test.api.lsnexus.GetFileRequest",

@@ -95,6 +95,18 @@ service BolsService {
   // HWInitServod calls hwinit of servod.
   rpc HWInitServod(HWInitServodRequest) returns (HWInitServodResponse);
 
+  // ReinitializeServod calls reinitialize of servod.
+  // In development, do not call in prod yet. See b/600176735.
+  rpc ReinitializeServod(ReinitializeServodRequest)
+      returns (ReinitializeServodResponse);
+
+  // CallServodBatch runs several servod GET/SET calls, in order, in a single
+  // system.multicall request. A fault in one call is reported in its Result and
+  // does not stop the later calls. If the RPC itself fails (e.g. a timeout),
+  // some or all of the calls may already have run, so a blind retry is unsafe.
+  // In development, do not call in prod yet. See b/600176735.
+  rpc CallServodBatch(CallServodBatchRequest) returns (CallServodBatchResponse);
+
   // DocServod read a servod control documentation.
   rpc DocServod(DocServodRequest) returns (DocServodResponse);
 
@@ -537,6 +549,49 @@ message HWInitServodRequest {
 }
 
 message HWInitServodResponse {}
+
+message ReinitializeServodRequest {
+  // The station identifier.
+  StationIdentifier station_id = 1;
+}
+
+message ReinitializeServodResponse {}
+
+message ServodError {
+  // Error or fault message returned by servod.
+  string message = 1;
+}
+
+message CallServodBatchRequest {
+  // The station identifier.
+  StationIdentifier station_id = 1;
+
+  // A single GET or SET call within the batch. Any station_id set on the inner
+  // GetServodRequest or SetServodRequest is ignored in favor of the top-level
+  // CallServodBatchRequest.station_id.
+  message Call {
+    oneof call {
+      GetServodRequest get = 1;
+      SetServodRequest set = 2;
+    }
+  }
+
+  // Ordered list of calls to execute in one batch.
+  repeated Call calls = 2;
+}
+
+message CallServodBatchResponse {
+  // Per-call outcome corresponding 1:1 with CallServodBatchRequest.calls.
+  message Result {
+    oneof result {
+      GetServodResponse get = 1;
+      SetServodResponse set = 2;
+      ServodError error = 3;
+    }
+  }
+
+  repeated Result results = 1;
+}
 
 message DocServodRequest {
   // The station identifier.

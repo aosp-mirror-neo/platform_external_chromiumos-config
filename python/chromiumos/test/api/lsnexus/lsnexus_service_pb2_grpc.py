@@ -31,6 +31,11 @@ class LSNexusServiceStub(object):
                 request_serializer=chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodRequest.SerializeToString,
                 response_deserializer=chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodResponse.FromString,
                 )
+        self.CallServodBatch = channel.unary_unary(
+                '/chromiumos.test.api.lsnexus.LSNexusService/CallServodBatch',
+                request_serializer=chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodBatchRequest.SerializeToString,
+                response_deserializer=chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodBatchResponse.FromString,
+                )
         self.GetFile = channel.unary_stream(
                 '/chromiumos.test.api.lsnexus.LSNexusService/GetFile',
                 request_serializer=chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.GetFileRequest.SerializeToString,
@@ -119,7 +124,22 @@ class LSNexusServiceServicer(object):
 
     def CallServod(self, request, context):
         """CallServod runs a servod command.
-        Allowed methods: doc, get, set, and hwinit.
+        Allowed methods: doc, get, set, hwinit, echo, get_servod_version, and
+        reinitialize.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CallServodBatch(self, request, context):
+        """CallServodBatch runs several servod GET/SET commands, in order, in a single
+        batch (backed by BOLS CallServodBatch / XML-RPC system.multicall). A fault
+        in one call is reported in its CallServodResponse and does not stop later
+        calls. Only GET and SET methods are supported; if any request uses another
+        method, the whole batch is rejected before any call runs. For SET calls,
+        Success.result is left unset, matching unary CallServod(SET). If the RPC
+        itself fails (e.g. a timeout), some or all calls may already have run.
+        In development, do not call in prod yet. See b/600176735.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -253,6 +273,11 @@ def add_LSNexusServiceServicer_to_server(servicer, server):
                     request_deserializer=chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodRequest.FromString,
                     response_serializer=chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodResponse.SerializeToString,
             ),
+            'CallServodBatch': grpc.unary_unary_rpc_method_handler(
+                    servicer.CallServodBatch,
+                    request_deserializer=chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodBatchRequest.FromString,
+                    response_serializer=chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodBatchResponse.SerializeToString,
+            ),
             'GetFile': grpc.unary_stream_rpc_method_handler(
                     servicer.GetFile,
                     request_deserializer=chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.GetFileRequest.FromString,
@@ -378,6 +403,23 @@ class LSNexusService(object):
         return grpc.experimental.unary_unary(request, target, '/chromiumos.test.api.lsnexus.LSNexusService/CallServod',
             chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodRequest.SerializeToString,
             chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def CallServodBatch(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/chromiumos.test.api.lsnexus.LSNexusService/CallServodBatch',
+            chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodBatchRequest.SerializeToString,
+            chromiumos_dot_test_dot_api_dot_lsnexus_dot_lsnexus__service__pb2.CallServodBatchResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 

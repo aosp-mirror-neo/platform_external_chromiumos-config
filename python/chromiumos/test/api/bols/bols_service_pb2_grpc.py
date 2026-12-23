@@ -117,6 +117,16 @@ class BolsServiceStub(object):
                 request_serializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.HWInitServodRequest.SerializeToString,
                 response_deserializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.HWInitServodResponse.FromString,
                 )
+        self.ReinitializeServod = channel.unary_unary(
+                '/chromiumos.test.api.bols.BolsService/ReinitializeServod',
+                request_serializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.ReinitializeServodRequest.SerializeToString,
+                response_deserializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.ReinitializeServodResponse.FromString,
+                )
+        self.CallServodBatch = channel.unary_unary(
+                '/chromiumos.test.api.bols.BolsService/CallServodBatch',
+                request_serializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.CallServodBatchRequest.SerializeToString,
+                response_deserializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.CallServodBatchResponse.FromString,
+                )
         self.DocServod = channel.unary_unary(
                 '/chromiumos.test.api.bols.BolsService/DocServod',
                 request_serializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.DocServodRequest.SerializeToString,
@@ -365,6 +375,25 @@ class BolsServiceServicer(object):
 
     def HWInitServod(self, request, context):
         """HWInitServod calls hwinit of servod.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ReinitializeServod(self, request, context):
+        """ReinitializeServod calls reinitialize of servod.
+        In development, do not call in prod yet. See b/600176735.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CallServodBatch(self, request, context):
+        """CallServodBatch runs several servod GET/SET calls, in order, in a single
+        system.multicall request. A fault in one call is reported in its Result and
+        does not stop the later calls. If the RPC itself fails (e.g. a timeout),
+        some or all of the calls may already have run, so a blind retry is unsafe.
+        In development, do not call in prod yet. See b/600176735.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -638,6 +667,16 @@ def add_BolsServiceServicer_to_server(servicer, server):
                     servicer.HWInitServod,
                     request_deserializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.HWInitServodRequest.FromString,
                     response_serializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.HWInitServodResponse.SerializeToString,
+            ),
+            'ReinitializeServod': grpc.unary_unary_rpc_method_handler(
+                    servicer.ReinitializeServod,
+                    request_deserializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.ReinitializeServodRequest.FromString,
+                    response_serializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.ReinitializeServodResponse.SerializeToString,
+            ),
+            'CallServodBatch': grpc.unary_unary_rpc_method_handler(
+                    servicer.CallServodBatch,
+                    request_deserializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.CallServodBatchRequest.FromString,
+                    response_serializer=chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.CallServodBatchResponse.SerializeToString,
             ),
             'DocServod': grpc.unary_unary_rpc_method_handler(
                     servicer.DocServod,
@@ -1079,6 +1118,40 @@ class BolsService(object):
         return grpc.experimental.unary_unary(request, target, '/chromiumos.test.api.bols.BolsService/HWInitServod',
             chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.HWInitServodRequest.SerializeToString,
             chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.HWInitServodResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def ReinitializeServod(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/chromiumos.test.api.bols.BolsService/ReinitializeServod',
+            chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.ReinitializeServodRequest.SerializeToString,
+            chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.ReinitializeServodResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def CallServodBatch(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/chromiumos.test.api.bols.BolsService/CallServodBatch',
+            chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.CallServodBatchRequest.SerializeToString,
+            chromiumos_dot_test_dot_api_dot_bols_dot_bols__service__pb2.CallServodBatchResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
